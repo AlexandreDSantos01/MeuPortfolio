@@ -104,8 +104,15 @@
 
     <section id="projetos">
       <h2>Projetos selecionados</h2>
-      <p class="intro">Do controle financeiro ao painel de canais: o que já construí e publiquei no GitHub.</p>
+      <p class="intro">De um sistema para marmorarias ao painel dos meus canais: o que já construí.</p>
       <div id="trilho" tabindex="0" role="region" aria-label="Lista de projetos, role para o lado">
+        <article class="card projeto">
+          <img src="img/stone-projetos.jpg" width="1280" height="720" alt="Quadro de projetos do StoneManager, com as etapas de cada obra">
+          <h3>StoneManager</h3>
+          <p>Sistema de gestão para marmorarias: acompanha a obra da venda à instalação, com orçamento, estoque, produção e financeiro.</p>
+          <p class="tec">JavaScript, Firebase, Firestore</p>
+          <p class="links"><button class="botao" type="button" id="verTelas">Ver telas</button></p>
+        </article>
         <article class="card projeto">
           <img src="img/scfp.jpg" width="760" height="800" alt="Relatórios do SCFP com gráfico de barras e de rosca">
           <h3>SCFP: finanças pessoais</h3>
@@ -200,6 +207,17 @@
       </p>
     </section>
   </main>
+
+  <dialog id="galeria" aria-label="Telas do StoneManager">
+    <img id="telaGrande" width="1280" height="720" alt="">
+    <div class="barra">
+      <p id="legenda" aria-live="polite"></p>
+      <button type="button" id="telaAntes" aria-label="Tela anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
+      <button type="button" id="telaDepois" aria-label="Próxima tela"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+      <button type="button" id="fecharTelas" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </div>
+    <p class="aviso">Imagens com dados fictícios.</p>
+  </dialog>
 
   <footer><span>© <span id="ano">2026</span> Alexandre D. Santos</span><a href="#inicio">Voltar ao topo</a></footer>
   <script src="scripts.js"></script>

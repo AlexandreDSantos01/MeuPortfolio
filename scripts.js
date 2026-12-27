@@ -231,3 +231,29 @@ function ligarMapa() {
 new IntersectionObserver(([e]) => { mapaVisivel = e.isIntersecting; ligarMapa(); }).observe(mapa);
 new ResizeObserver(medirMapa).observe(mapa);
 parado.addEventListener('change', ligarMapa);
+
+// Galeria de telas do StoneManager
+const telas = [
+  ['projetos', 'Projetos: cada obra em sua etapa, com prazos e pendências.'],
+  ['funil', 'Funil de vendas: quem pediu preço, negociou, fechou ou desistiu.'],
+  ['estoque', 'Estoque: chapas e sobras, com busca pelo tamanho da peça.'],
+  ['producao', 'Produção: corte, acabamento e montagem, peça por peça.'],
+];
+const galeria = $('galeria');
+let telaAtual = 0;
+function mostrarTela(n) {
+  telaAtual = (n + telas.length) % telas.length;
+  const [arquivo, texto] = telas[telaAtual];
+  $('telaGrande').src = `img/stone-${arquivo}.jpg`;
+  $('telaGrande').alt = texto;
+  $('legenda').textContent = texto;
+}
+$('verTelas').addEventListener('click', () => { mostrarTela(0); galeria.showModal(); });
+$('telaAntes').addEventListener('click', () => mostrarTela(telaAtual - 1));
+$('telaDepois').addEventListener('click', () => mostrarTela(telaAtual + 1));
+$('fecharTelas').addEventListener('click', () => galeria.close());
+galeria.addEventListener('click', (e) => { if (e.target === galeria) galeria.close(); });
+galeria.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowLeft') mostrarTela(telaAtual - 1);
+  if (e.key === 'ArrowRight') mostrarTela(telaAtual + 1);
+});

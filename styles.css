@@ -89,10 +89,19 @@ section { padding: clamp(64px, 10vw, 130px) var(--lado); }
 #marcas { display: flex; flex: 1; gap: 8px; max-width: 520px; margin-right: auto; }
 #marcas i { flex: 1; height: 6px; background: #2c3437; }
 #marcas i.visto { background: var(--ciano); }
-.controles button { display: grid; place-items: center; flex: none; width: 50px; height: 50px; border: 1px solid var(--ciano); border-radius: 50%; background: #000; cursor: pointer; }
-.controles button:hover { background: #07303a; }
+.controles button, .barra button { display: grid; place-items: center; flex: none; width: 50px; height: 50px; border: 1px solid var(--ciano); border-radius: 50%; background: #000; cursor: pointer; }
+.controles button:hover, .barra button:hover { background: #07303a; }
 .controles button:disabled { opacity: .35; cursor: default; }
-.controles svg { width: 22px; fill: none; stroke: var(--claro); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.controles svg, .barra svg { width: 22px; fill: none; stroke: var(--claro); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Galeria de telas */
+button.botao { font: 600 17px/1.65 "Open Sans", system-ui, sans-serif; cursor: pointer; }
+#galeria { width: min(1180px, 94vw, calc((100vh - 170px) * 16 / 9)); max-width: none; min-width: min(94vw, 320px); padding: 14px; border: 1px solid var(--ciano); background: #03080a; color: var(--texto); }
+#galeria::backdrop { background: #000d; }
+#galeria img { width: 100%; height: auto; }
+.barra { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+.barra p { flex: 1; font-size: 16px; line-height: 1.4; }
+.aviso { margin-top: 8px; color: var(--suave); font-size: 14px; }
 
 /* Sobre */
 #sobre { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: center; }
