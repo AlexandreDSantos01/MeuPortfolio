@@ -1,183 +1,200 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Meu Portfólio</title>
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="shortcut icon" href="Logo.ico" type="image/x-icon">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alexandre D. Santos | Desenvolvedor Full Stack</title>
+  <meta name="description" content="Portfólio de Alexandre D. Santos, desenvolvedor full stack júnior. Sistemas web e desktop com C#, ASP.NET Core, SQL Server e JavaScript.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:title" content="Alexandre D. Santos | Desenvolvedor Full Stack">
+  <meta property="og:description" content="Sistemas web e desktop com C#, ASP.NET Core, SQL Server e JavaScript.">
+  <meta property="og:image" content="https://alexandredsantos01.github.io/MeuPortfolio/img/alexandre.jpg">
+  <link rel="icon" href="Logo.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Open+Sans:wght@300..700&display=swap">
+  <link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
-  <div id="particles-js"></div>
-  <header>
-    <div class="container">
-      <h1 class="logo">
-        <img src="Logo.ico" alt="Logo Alexandre" class="logo-img"> Alexandre D. Santos
-      </h1>
-      <div id="menu-toggle" class="menu-toggle">
-        ☰
-      </div>
-      <nav id="nav">
-        <ul class="nav-links">
-          <li><a href="#inicio"><i class="fas fa-home"></i> Início</a></li>
-          <li><a href="#projetos"><i class="fas fa-briefcase"></i> Projetos</a></li>
-          <li><a href="#sobre"><i class="fas fa-user"></i> Sobre</a></li>
-          <li><a href="#formacao"><i class="fas fa-graduation-cap"></i> Formação</a></li>
-          <li><a href="#contato"><i class="fas fa-envelope"></i> Contato</a></li>
-          <li><a href="https://alexandredsantos01.github.io/portfolio-projetista--/" target="_blank" class="destaque"><i class="fas fa-drafting-compass"></i> Arq. Portfólio</a></li>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-
-        </ul>
-      </nav>
+  <!-- Cenário fixo: planeta, relevo e mascote -->
+  <div id="cena" aria-hidden="true">
+    <div id="planeta"></div>
+    <canvas id="relevo"></canvas>
+    <div id="mascote">
+      <p id="balao"><span id="fala">Oi! Role a página que eu te acompanho.</span></p>
+      <svg viewBox="0 0 140 140">
+        <defs>
+          <radialGradient id="vidro" cx=".5" cy=".5" r=".5"><stop offset=".55" stop-color="#050a0c"/><stop offset=".86" stop-color="#16282d"/><stop offset=".97" stop-color="#9fc3ca"/><stop offset="1" stop-color="#e9fbff"/></radialGradient>
+          <linearGradient id="brilho" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        </defs>
+        <circle cx="70" cy="70" r="66" fill="url(#vidro)"/>
+        <path d="M84 12c26 5 42 25 43 50-9-20-24-31-47-33-7-1-6-19 4-17Z" fill="url(#brilho)"/>
+        <path d="M24 98c7 14 19 23 34 27-19-1-34-12-34-27Z" fill="#5ce1e6" opacity=".55"/>
+        <g id="rosto">
+          <g fill="#5ce1e6" fill-opacity=".1" stroke="#dffcff" stroke-width="4"><rect x="29" y="52" width="36" height="32" rx="9"/><rect x="75" y="52" width="36" height="32" rx="9"/><path d="M65 64q5-4 10 0" fill="none"/></g>
+          <g id="olhos" fill="#5ce1e6"><rect x="43" y="59" width="8" height="18" rx="4"/><rect x="89" y="59" width="8" height="18" rx="4"/></g>
+        </g>
+      </svg>
     </div>
+  </div>
+
+  <header>
+    <a class="marca" href="#inicio">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 7 7 34" stroke="#5ce1e6"/><path d="m20 7 13 27" stroke="#0b7fa8"/><circle cx="20" cy="31" r="4.5" fill="#fff"/></svg>
+      <span>Alexandre D. Santos</span>
+    </a>
+    <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Principal">
+      <a href="#projetos">Projetos</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contato">Contato</a>
+    </nav>
   </header>
 
-  <section id="inicio" class="hero">
-    <div id="particles-js"></div>
-    <div class="container hero-container">
-      <div class="hero-img">
-        <img src="MinhaFoto.jpg" alt="Foto de Alexandre">
+  <main id="conteudo">
+    <section id="inicio" class="hero">
+      <h1>Do banco<br>de dados<br>à tela.</h1>
+      <p>Sou Alexandre, desenvolvedor full stack júnior. Crio sistemas web e desktop com C#, ASP.NET Core e JavaScript.</p>
+      <div class="acoes">
+        <a class="botao" href="#projetos">Ver projetos</a>
+        <a class="simples" href="https://drive.google.com/file/d/1zS3eJdi29TBx10fyREl09urof1AGImEZ/view?usp=sharing" target="_blank" rel="noopener">Abrir currículo</a>
       </div>
-      <div class="hero-text">
-        <h2> <em>Olá, eu sou Alexandre, Desenvolvedor Full Stack em formação.</em></h2>
-        <p>Construindo soluções com criatividade e tecnologia.</p>
+    </section>
+
+    <section id="servicos">
+      <h2>O que eu desenvolvo</h2>
+      <div class="cards">
+        <article class="card">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="10" width="52" height="44" rx="5"/><path d="M6 23h52M14 16.5h.1M21 16.5h.1M25 32l-7 7 7 7M39 32l7 7-7 7M34 30l-4 18"/></svg>
+          <h3>Sistemas web</h3>
+          <p>Aplicações com login, cadastros, banco de dados e relatórios em ASP.NET Core MVC.</p>
+        </article>
+        <article class="card">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="5" y="9" width="54" height="36" rx="5"/><path d="M24 56h16M32 45v11M15 20h14M15 28h22M15 36h9"/></svg>
+          <h3>Programas desktop</h3>
+          <p>Ferramentas para Windows que organizam produtos, vendas e rotinas do dia a dia.</p>
+        </article>
+        <article class="card">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="5" y="12" width="38" height="34" rx="5"/><rect x="37" y="22" width="22" height="34" rx="5" fill="#070c0e"/><path d="M13 23h16M13 31h12M46 49h4"/></svg>
+          <h3>Interfaces</h3>
+          <p>Páginas em HTML, CSS e JavaScript que se adaptam ao computador e ao celular.</p>
+        </article>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="projetos" class="section">
-    
-    
-    <div class="container">
-      <h2>Projetos</h2>
+    <section id="tecnologias">
+      <h2>Tecnologias que uso</h2>
+      <div class="mapa">
+        <canvas id="raios" aria-hidden="true"></canvas>
+        <ul>
+          <li class="centro" style="--x:50%;--y:50%"><b>C#</b>Linguagem principal</li>
+          <li style="--x:30%;--y:15%"><b>.NET</b>ASP.NET Core</li>
+          <li style="--x:51%;--y:11%"><b>EF</b>Entity Framework</li>
+          <li style="--x:71.5%;--y:16%"><b>SQL</b>SQL Server</li>
+          <li style="--x:13%;--y:45%"><b>Win</b>Windows Forms</li>
+          <li style="--x:87%;--y:46%"><b>JS</b>JavaScript</li>
+          <li style="--x:28.5%;--y:83%"><b>B</b>Bootstrap</li>
+          <li style="--x:50%;--y:89%"><b>&lt;/&gt;</b>HTML</li>
+          <li style="--x:72%;--y:83%"><b>{ }</b>CSS</li>
+        </ul>
+      </div>
+    </section>
 
-      <!-- Projeto 0 -->
-      <div class="card-projeto">
-       <h3>Cadastro de Usuários</h3>
-       <img src="CadastrosTela.png" alt="Projeto Cadastro" class="projeto-img">
-       <div class="conteudo-projeto">
-        <p>Cadastro de Usuários com HTML/CSS e JavaScript.</p>
-         <a href="https://alexandredsantos01.github.io/CadastroUsuario/" target="_blank">Ver Projeto</a>
-         <span class="separator">|</span>
-         <a href="https://github.com/AlexandreDSantos01/CadastroUsuario" target="_blank">GitHub</a>
-       </div>
-    </div>
+    <section id="projetos">
+      <h2>Projetos selecionados</h2>
+      <p class="intro">Do controle financeiro ao painel de canais: o que já construí e publiquei no GitHub.</p>
+      <div id="trilho" tabindex="0" role="region" aria-label="Lista de projetos, role para o lado">
+        <article class="card projeto">
+          <img src="img/scfp.jpg" width="760" height="800" alt="Relatórios do SCFP com gráfico de barras e de rosca">
+          <h3>SCFP: finanças pessoais</h3>
+          <p>Controle de receitas e despesas por categoria, com gráficos, filtro por período e login em duas etapas.</p>
+          <p class="tec">ASP.NET Core, Identity, EF Core, Chart.js</p>
+          <p class="links"><a class="botao" href="https://github.com/AlexandreDSantos01/SCFP/tree/master" target="_blank" rel="noopener">Ver código</a></p>
+        </article>
+        <article class="card projeto">
+          <img src="img/canais.jpg" width="1262" height="710" alt="Painel Meus Canais com inscritos e visualizações de quatro canais">
+          <h3>Meus Canais</h3>
+          <p>Painel que reúne as estatísticas dos meus quatro canais do YouTube e se atualiza sozinho ao longo do dia.</p>
+          <p class="tec">JavaScript, Node.js, API do YouTube, GitHub Actions</p>
+          <p class="links"><a class="botao" href="https://alexandredsantos01.github.io/meus-canais/" target="_blank" rel="noopener">Ver no ar</a><a class="simples" href="https://github.com/AlexandreDSantos01/meus-canais" target="_blank" rel="noopener">Código</a></p>
+        </article>
+        <article class="card projeto">
+          <img src="img/ecommerce.jpg" width="1200" height="600" alt="Vitrine do e-commerce com produtos eletrônicos">
+          <h3>E-commerce</h3>
+          <p>Loja de eletrônicos com vitrine e carrinho que guarda os itens e as quantidades no navegador.</p>
+          <p class="tec">HTML, CSS, JavaScript</p>
+          <p class="links"><a class="botao" href="https://alexandredsantos01.github.io/E-Commerce/index.html" target="_blank" rel="noopener">Ver no ar</a><a class="simples" href="https://github.com/AlexandreDSantos01/E-Commerce" target="_blank" rel="noopener">Código</a></p>
+        </article>
+        <article class="card projeto">
+          <img src="img/fornecedores.jpg" width="1200" height="600" alt="Lista de fornecedores cadastrados">
+          <h3>CRUD de fornecedores</h3>
+          <p>Aplicação web para cadastrar, listar, editar e excluir fornecedores, com validação dos dados.</p>
+          <p class="tec">C#, ASP.NET Core MVC, EF Core, SQL Server</p>
+          <p class="links"><a class="botao" href="https://github.com/AlexandreDSantos01/CRUD-fornecedores" target="_blank" rel="noopener">Ver código</a></p>
+        </article>
+        <article class="card projeto">
+          <img src="img/mercado.jpg" width="793" height="598" alt="Menu do sistema Mercado">
+          <h3>Mercado</h3>
+          <p>Programa para Windows que cadastra e edita produtos, registra vendas e gera um relatório básico.</p>
+          <p class="tec">C#, Windows Forms</p>
+          <p class="links"><a class="botao" href="https://github.com/AlexandreDSantos01/Mercado" target="_blank" rel="noopener">Ver código</a></p>
+        </article>
+        <article class="card projeto">
+          <img src="img/biologia.jpg" width="1000" height="503" alt="Página inicial do blog de biologia">
+          <h3>Blog de biologia</h3>
+          <p>Página de conteúdo sobre células e cadeia alimentar, com menu próprio para celular.</p>
+          <p class="tec">HTML, CSS, JavaScript</p>
+          <p class="links"><a class="botao" href="https://alexandredsantos01.github.io/Blog/" target="_blank" rel="noopener">Ver no ar</a><a class="simples" href="https://github.com/AlexandreDSantos01/Blog" target="_blank" rel="noopener">Código</a></p>
+        </article>
+        <article class="card projeto">
+          <img class="meio" src="img/cadastro.jpg" width="700" height="700" alt="Formulário de cadastro de usuário">
+          <h3>Cadastro de usuários</h3>
+          <p>Formulário responsivo com validação básica e mensagem de confirmação.</p>
+          <p class="tec">HTML, CSS, JavaScript</p>
+          <p class="links"><a class="botao" href="https://alexandredsantos01.github.io/CadastroUsuario/" target="_blank" rel="noopener">Ver no ar</a><a class="simples" href="https://github.com/AlexandreDSantos01/CadastroUsuario" target="_blank" rel="noopener">Código</a></p>
+        </article>
+        <article class="card projeto">
+          <img class="meio" src="img/login.jpg" width="800" height="500" alt="Tela de login com boas-vindas">
+          <h3>Tela de login</h3>
+          <p>Estudo de interface de acesso com validação em JavaScript.</p>
+          <p class="tec">HTML, CSS, JavaScript</p>
+          <p class="links"><a class="botao" href="https://alexandredsantos01.github.io/Tela-de-Login/" target="_blank" rel="noopener">Ver no ar</a><a class="simples" href="https://github.com/AlexandreDSantos01/Tela-de-Login" target="_blank" rel="noopener">Código</a></p>
+        </article>
+      </div>
+      <div class="controles">
+        <div id="marcas" aria-hidden="true"></div>
+        <button id="voltar" type="button" aria-label="Projetos anteriores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
+        <button id="avancar" type="button" aria-label="Próximos projetos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+      </div>
+    </section>
 
-<!-- Projeto 1 -->
-<div class="card-projeto">
-  <h3>Tela de Login</h3>
-  <img src="TeladeLogin.png" alt="Projeto Login" class="projeto-img">
-  <div class="conteudo-projeto">
-    <p>Tela de login com validação, feita com HTML/CSS e JavaScript.</p>
-    <a href="https://alexandredsantos01.github.io/Tela-de-Login/" target="_blank">Ver Projeto</a>
-    <span class="separator">|</span>
-    <a href="https://github.com/AlexandreDSantos01/Tela-de-Login" target="_blank">GitHub</a>
-  </div>
-</div>
+    <section id="sobre">
+      <div class="foto"><img src="img/alexandre.jpg" width="900" height="995" loading="lazy" alt="Alexandre, de óculos, olhando para a câmera"></div>
+      <div class="bio">
+        <h2>Sobre mim</h2>
+        <h3>Oi, eu sou o Alexandre.</h3>
+        <p>Estou no início da carreira em TI e me dedico ao desenvolvimento de software, tanto no back-end quanto no front-end. Gosto de aprender técnicas novas e de aplicá-las no que as pessoas precisam de verdade.</p>
+        <p>Também faço projetos de interiores em 3D. <a href="https://alexandredsantos01.github.io/portfolio-projetista--/" target="_blank" rel="noopener">Veja meu portfólio de projetista</a>.</p>
+        <h3>Formação</h3>
+        <p>Análise e Desenvolvimento de Sistemas pela UNIP, concluído em 2025.</p>
+        <p>No TCC, fui Product Owner de um grupo de cinco pessoas que criou um sistema de gestão para fazendas urbanas, com versões desktop, web e mobile. <a href="https://github.com/AlexandreDSantos01/Pim-4" target="_blank" rel="noopener">Veja o TCC no GitHub</a>.</p>
+      </div>
+    </section>
 
-<!-- Projeto 2 -->
-<div class="card-projeto">
-  <h3>Mercado</h3>
-  <img src="Mercado01.png" alt="Projeto Mercado" class="projeto-img">
-  <div class="conteudo-projeto">
-    <p>Projeto desenvolvido em C#, utilizando Windows Forms e MVC.</p>
-    <p>O sistema permite gerenciar produtos, além de gerar um relatório básico de vendas.</p>
-    <a href="https://github.com/AlexandreDSantos01/Mercado" target="_blank">GitHub</a>
-  </div>
-</div>
+    <section id="contato">
+      <h2>Vamos tirar sua<br>ideia do papel?</h2>
+      <p>Me escreva sobre uma vaga, um projeto ou só para trocar uma ideia.</p>
+      <p class="acoes"><a class="botao" href="mailto:Alexandreds4@hotmail.com">Alexandreds4@hotmail.com</a></p>
+      <p class="acoes">
+        <a class="simples" href="https://www.linkedin.com/in/alexandredsantos30/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="simples" href="https://github.com/AlexandreDSantos01" target="_blank" rel="noopener">GitHub</a>
+      </p>
+    </section>
+  </main>
 
-<!-- Projeto 3 -->
-<div class="card-projeto">
-  <h3>CRUD de Fornecedores</h3>
-  <img src="CRUD01.png" alt="Projeto CRUD de Fornecedores" class="projeto-img">
-  <div class="conteudo-projeto">
-    <p>Aplicação desenvolvida em C# com Windows Forms,</p>
-    <p>que permite realizar operações de cadastro. Projeto simples e funcional voltado à prática do padrão CRUD.</p>
-    <a href="https://github.com/AlexandreDSantos01/CRUD-fornecedores" target="_blank">GitHub</a>
-  </div>
-</div>
-
-
-      <!-- Projeto 4 -->
-<!-- Projeto 4 -->
-<div class="card-projeto">
-  <h3>SCFP - Sistema de Controle Financeiro Pessoal</h3>
-
-  <div class="projeto-imagens">
-    <img src="2f.png" alt="SCFP" class="projeto-img">
-    <img src="Estatistica.png" alt="SCFP" class="projeto-img">
-  </div>
-
-  <div class="conteudo-projeto">
-    <p>Sistema de Controle Financeiro Pessoal, feita com C# e Asp.net.</p>  
-    <a href="https://github.com/AlexandreDSantos01/SCFP/tree/master" target="_blank">GitHub</a>
-  </div>
-</div>
-
-      <!-- Projeto 5 -->
-<div class="card-projeto">
-  <h3>Blog Biologia</h3>
-  <img src="BlogBio.png" alt="Projeto Blog Biologia" class="projeto-img">
-  <div class="conteudo-projeto">
-    <p>Tela de login com validação, feita com HTML/CSS e JavaScript.</p>
-    <a href="https://alexandredsantos01.github.io/Blog" target="_blank">Ver Projeto</a>
-    <span class="separator">|</span>
-    <a href="https://github.com/AlexandreDSantos01/Blog" target="_blank">GitHub</a>
-  </div>
-</div>
-
-      <!-- Projeto 6 -->
-<div class="card-projeto">
-  <h3>E-Commerce</h3>
-  <img src="E-commerce.png" alt="Projeto E-Commerce" class="projeto-img">
-  <div class="conteudo-projeto">
-    <p>Tela de login com validação, feita com HTML/CSS e JavaScript.</p>
-    <a href="https://alexandredsantos01.github.io/E-Commerce/index.html" target="_blank">Ver Projeto</a>
-    <span class="separator">|</span>
-    <a href="https://github.com/AlexandreDSantos01/E-Commerce" target="_blank">GitHub</a>
-  </div>
-</div>
-
-        </div>
-      </section>
-
-      <section id="sobre" class="section">
-        <div class="container">
-          <h2>Sobre Mim</h2>
-          <p>&nbsp;&nbsp;</p>
-          Sou um desenvolvedor back-end e front-end júnior, apaixonado por tecnologia e sempre em busca de novos desafios. Estou iniciando minha carreira na área de TI e sou completamente dedicado ao desenvolvimento de software. Tenho grande interesse em aprender constantemente, 
-            aprimorar minhas habilidades e criar soluções eficientes que atendam às necessidades dos usuários.
-            Com uma mentalidade de aprendizado contínuo, estou sempre pronto para absorver novas técnicas e aplicar meus conhecimentos para contribuir com projetos inovadores e de alto impacto.
-        </div>
-      </section>
-
-      <!-- Nova Seção "Formação" -->
-      <section id="formacao" class="section">
-        <div class="container">
-          <h2>Formação</h2>
-          <p>&nbsp;&nbsp;</p>
-          <p>Sou formado em <em>Análise e Desenvolvimento de Sistemas (ADS) pela UNIP no ano de 2024.</em> Durante minha formação, adquiri conhecimento nas áreas de desenvolvimento de software, bancos de dados, engenharia de software e design de sistemas.</p>
-          <p>Durante o curso, desenvolvi um trabalho de conclusão de curso (TCC) relacionado ao gerenciamento de uma fazenda urbana, que incluiu a modelagem do sistema e a implementação de um protótipo. O repositório desse trabalho final está disponível no GitHub, onde você pode visualizar todo o processo de desenvolvimento, os diagramas utilizados, as regras de negócio e o código fonte do sistema.</p>
-          <a href="https://github.com/AlexandreDSantos01/Pim-4" target="_blank">Ver TCC</a>
-        </div>
-      </section>
-
-      <section id="contato" class="section">
-        <div class="container">
-          <h2>Contato</h2>
-          <p><i class="fas fa-envelope"></i> Email: Alexandreds3@email.com</p>
-          <p><i class="fab fa-github"></i> GitHub: <a href="https://github.com/AlexandreDSantos01" target="_blank">github.com/AlexandreDSantos01</a></p>
-          <p><i class="fas fa-file-alt"></i> Currículo: <a href="https://drive.google.com/file/d/1nJAoGIRT3JIRsp__WdqHHMXsSDlUCWeW/view?usp=sharing" target="_blank">Meu Currículo</a></p>
-        </div>
-      </section>
-
-      <!-- Seus scripts -->
-    <script src="scripts.js"></script>
-    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-    <script src="particles-config.js"></script> 
-
-    </body>
-  </html>
+  <footer><span>© <span id="ano">2026</span> Alexandre D. Santos</span><a href="#inicio">Voltar ao topo</a></footer>
+  <script src="scripts.js"></script>
+</body>
+</html>
